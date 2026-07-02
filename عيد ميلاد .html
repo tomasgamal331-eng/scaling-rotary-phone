@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهرجان عيد ميلاد الدكتورة ميرنا 🩺🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo & Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for magical explosions -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        medicalTeal: '#0d9488',
+                        luxuryRose: '#db2777',
+                        cosmicDark: '#070a13',
+                        goldrose: '#f59e0b',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #04060c;
+            overflow-x: hidden;
+        }
+        
+        /* Streaming Animations & Custom Neon Glows */
+        .neon-text-rose {
+            text-shadow: 0 0 10px rgba(219, 39, 119, 0.8), 0 0 20px rgba(219, 39, 119, 0.5), 0 0 30px rgba(219, 39, 119, 0.3);
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.8), 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+        .neon-border-rose {
+            box-shadow: 0 0 20px rgba(219, 39, 119, 0.5);
+        }
+
+        /* Ambient floating elements */
+        .balloon {
+            position: absolute;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUpward 15s infinite linear;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 8px solid currentColor;
+        }
+
+        @keyframes floatUpward {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-20vh) translateX(50px) rotate(15deg); opacity: 0; }
+        }
+
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Candle flame animation */
+        .flame {
+            width: 12px;
+            height: 25px;
+            background: linear-gradient(to bottom, #ff9000 0%, #ffeedd 100%);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 15px #ff9000, 0 0 25px #ff5000;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Interactive Cake Slicing Animations */
+        .cake-slice-left {
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+        }
+        .cake-slice-right {
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+        }
+
+        .sliced-left {
+            transform: translateX(-45px) translateY(5px) rotate(-8deg);
+        }
+        .sliced-right {
+            transform: translateX(45px) translateY(5px) rotate(8deg);
+        }
+
+        /* Pulse glowing knife */
+        .glowing-knife {
+            box-shadow: 0 0 20px #e0a96d, inset 0 0 10px #e0a96d;
+            animation: knifePulse 1.5s infinite alternate;
+        }
+        @keyframes knifePulse {
+            0% { transform: scale(1) translateY(0); filter: brightness(1); }
+            100% { transform: scale(1.05) translateY(-5px); filter: brightness(1.3); }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen selection:bg-luxuryRose selection:text-white">
+
+    <!-- Ambient floating balloons background layer -->
+    <div class="fixed inset-0 overflow-hidden z-0 pointer-events-none" id="ambient-birthday-container"></div>
+
+    <!-- ENTRANCE SCREEN (GATE) -->
+    <div id="entrance-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-cosmicDark px-4 text-center transition-all duration-1000">
+        <div class="absolute inset-0 bg-cover bg-center opacity-15" style="background-image: url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000');"></div>
+        
+        <div class="relative z-10 glass-card p-8 md:p-12 rounded-3xl max-w-xl w-full border border-luxuryRose/40 shadow-2xl">
+            <!-- Giftbox icon with bouncing heart inside medical icon -->
+            <div class="w-28 h-28 mx-auto mb-6 bg-gradient-to-tr from-luxuryRose via-purple-600 to-medicalTeal rounded-full flex items-center justify-center shadow-2xl relative animate-bounce">
+                <i class="fa-solid fa-gift text-white text-5xl"></i>
+                <div class="absolute -top-1 -right-1 bg-teal-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs border-2 border-slate-900 font-bold">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-black mb-4 tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-teal-300 font-tajawal">
+                بوابة المفاجأة الطبية الكبرى! 🎁🩺
+            </h1>
+            <p class="text-slate-200 text-lg mb-8 font-light leading-relaxed">
+                اليوم هو <span class="text-yellow-400 font-bold font-cairo underline">2 يوليو 2026</span>، عيد ميلاد شقيقتي الطبيبة الغالية! الرجاء إدخال اسم الدكتورة المرخص لها بفتح علبة المفاجآت:
+            </p>
+
+            <div class="space-y-4">
+                <input type="text" id="doctor-name-input" placeholder="اكتب الاسم هنا بالإنجليزية (Mirna)" 
+                       class="w-full px-6 py-4 rounded-xl bg-slate-950/90 border border-slate-700 text-center text-xl text-white placeholder-slate-500 focus:outline-none focus:border-luxuryRose transition duration-300">
+                <p id="error-msg" class="text-rose-400 text-sm hidden"></p>
+                
+                <button onclick="checkBirthdayAccess()" class="w-full py-4 bg-gradient-to-r from-luxuryRose via-purple-600 to-medicalTeal hover:from-pink-500 hover:to-teal-500 rounded-xl font-black text-xl text-white shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95">
+                    افتحي صندوق عيد الميلاد السري 🔑🎉
+                </button>
+            </div>
+
+            <!-- Tomas Gamal Signature Signature on Entrance -->
+            <div class="mt-8 border-t border-slate-800/80 pt-6">
+                <span class="text-xs text-slate-500 tracking-wider">تم التصميم والتطوير بكل تهور وإبداع بواسطة:</span>
+                <p class="text-sm font-black text-amber-400 tracking-widest uppercase mt-1 font-tajawal neon-text-gold">TOMAS GAMAL</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAGIC STAGE: HAPPY BIRTHDAY CINEMATIC INTERACTIVE CAKE SCREEN -->
+    <div id="birthday-cinematic-stage" class="fixed inset-0 z-40 hidden flex flex-col items-center justify-center bg-[#03050c] px-4 transition-all duration-1000 overflow-y-auto py-8">
+        <div class="absolute inset-0 bg-radial-gradient from-purple-900/10 to-transparent pointer-events-none"></div>
+        
+        <!-- Giant Glowing English Happy Birthday Text -->
+        <div class="text-center mb-8 max-w-4xl animate-pulse">
+            <h1 class="text-5xl md:text-8xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-amber-300 to-teal-400 font-sans uppercase mb-2 filter drop-shadow-lg">
+                HAPPY BIRTHDAY
+            </h1>
+            <h2 class="text-3xl md:text-6xl font-black tracking-wider text-white font-tajawal neon-text-rose mt-1">
+                DR. MIRNA 🩺💖
+            </h2>
+            <p class="text-amber-400 font-bold mt-4 text-sm md:text-base font-cairo tracking-wide">
+                ← قومي بالضغط على كل شمعة لإطفائها وتمني أمنيتكِ لهذا العام الجديد! →
+            </p>
+        </div>
+
+        <!-- Interactive SVG Birthday Cake Container with splitting ability -->
+        <div class="relative w-80 h-96 flex flex-col items-center justify-end mb-8 select-none">
+            
+            <!-- SVG Left and Right Halves overlays mapped dynamically -->
+            <div id="cake-slicing-wrapper" class="relative w-full h-56 z-10 transition-transform duration-1000">
+                
+                <!-- Left Split of Cake -->
+                <div id="cake-half-left" class="absolute inset-0 cake-slice-left">
+                    <svg class="w-full h-full" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40,90 Q 125,110 210,90 L 210,60 Q 125,80 40,60 Z" fill="#db2777" />
+                        <ellipse cx="125" cy="60" rx="85" ry="15" fill="#f43f5e" />
+                        <path d="M 40,60 Q 55,75 70,60 Q 85,75 100,60 Q 115,75 130,60 Q 145,75 160,60 Q 175,75 190,60 Q 205,75 210,60 L 210,65 Q 125,85 40,65 Z" fill="#ffffff" />
+                        <path d="M 20,130 Q 125,150 230,130 L 230,90 Q 125,110 20,90 Z" fill="#0d9488" />
+                        <ellipse cx="125" cy="90" rx="105" ry="15" fill="#14b8a6" />
+                        <path d="M 20,90 Q 35,102 50,90 Q 65,102 80,90 Q 95,102 110,90 Q 125,102 140,90 Q 155,102 170,90 Q 185,102 200,90 Q 215,102 230,90 L 230,95 Q 125,115 20,95 Z" fill="#fef08a" />
+                        <ellipse cx="125" cy="135" rx="115" ry="10" fill="#334155" />
+                        <text x="125" y="118" font-family="'Cairo'" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="1">HBD DR. MIRNA</text>
+                    </svg>
+                </div>
+
+                <!-- Right Split of Cake -->
+                <div id="cake-half-right" class="absolute inset-0 cake-slice-right">
+                    <svg class="w-full h-full" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 40,90 Q 125,110 210,90 L 210,60 Q 125,80 40,60 Z" fill="#db2777" />
+                        <ellipse cx="125" cy="60" rx="85" ry="15" fill="#f43f5e" />
+                        <path d="M 40,60 Q 55,75 70,60 Q 85,75 100,60 Q 115,75 130,60 Q 145,75 160,60 Q 175,75 190,60 Q 205,75 210,60 L 210,65 Q 125,85 40,65 Z" fill="#ffffff" />
+                        <path d="M 20,130 Q 125,150 230,130 L 230,90 Q 125,110 20,90 Z" fill="#0d9488" />
+                        <ellipse cx="125" cy="90" rx="105" ry="15" fill="#14b8a6" />
+                        <path d="M 20,90 Q 35,102 50,90 Q 65,102 80,90 Q 95,102 110,90 Q 125,102 140,90 Q 155,102 170,90 Q 185,102 200,90 Q 215,102 230,90 L 230,95 Q 125,115 20,95 Z" fill="#fef08a" />
+                        <ellipse cx="125" cy="135" rx="115" ry="10" fill="#334155" />
+                        <text x="125" y="118" font-family="'Cairo'" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="1">HBD DR. MIRNA</text>
+                    </svg>
+                </div>
+
+            </div>
+
+            <!-- Hidden Surprise emerging from split cake -->
+            <div id="surprise-core" class="absolute bottom-16 left-1/2 -translate-x-1/2 z-0 scale-50 opacity-0 transition-all duration-1000 flex flex-col items-center">
+                <div class="w-24 h-24 rounded-full bg-pink-600/30 border border-pink-500/80 flex items-center justify-center animate-bounce shadow-2xl">
+                    <i class="fa-solid fa-heart-pulse text-6xl text-rose-500 animate-pulse"></i>
+                </div>
+                <span class="text-xs font-bold text-pink-400 mt-2 tracking-widest font-tajawal">مجمع حب ميرنا 🩺💖</span>
+            </div>
+
+            <!-- Candles Grid floating above the cake -->
+            <div id="candles-container" class="flex justify-between w-52 absolute bottom-52 z-20 px-4 transition-all duration-500">
+                <!-- Candle 1 -->
+                <div id="candle-1" onclick="extinguishCandle(1)" class="cursor-pointer flex flex-col items-center transition-all duration-300 hover:scale-110">
+                    <div id="flame-1" class="flame mb-1"></div>
+                    <div class="w-3.5 h-14 bg-gradient-to-b from-pink-400 to-rose-600 rounded-t shadow-md"></div>
+                </div>
+                <!-- Candle 2 -->
+                <div id="candle-2" onclick="extinguishCandle(2)" class="cursor-pointer flex flex-col items-center transition-all duration-300 hover:scale-110">
+                    <div id="flame-2" class="flame mb-1"></div>
+                    <div class="w-3.5 h-14 bg-gradient-to-b from-teal-400 to-emerald-600 rounded-t shadow-md"></div>
+                </div>
+                <!-- Candle 3 -->
+                <div id="candle-3" onclick="extinguishCandle(3)" class="cursor-pointer flex flex-col items-center transition-all duration-300 hover:scale-110">
+                    <div id="flame-3" class="flame mb-1"></div>
+                    <div class="w-3.5 h-14 bg-gradient-to-b from-amber-400 to-yellow-600 rounded-t shadow-md"></div>
+                </div>
+                <!-- Candle 4 -->
+                <div id="candle-4" onclick="extinguishCandle(4)" class="cursor-pointer flex flex-col items-center transition-all duration-300 hover:scale-110">
+                    <div id="flame-4" class="flame mb-1"></div>
+                    <div class="w-3.5 h-14 bg-gradient-to-b from-purple-400 to-indigo-600 rounded-t shadow-md"></div>
+                </div>
+                <!-- Candle 5 -->
+                <div id="candle-5" onclick="extinguishCandle(5)" class="cursor-pointer flex flex-col items-center transition-all duration-300 hover:scale-110">
+                    <div id="flame-5" class="flame mb-1"></div>
+                    <div class="w-3.5 h-14 bg-gradient-to-b from-red-400 to-rose-700 rounded-t shadow-md"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slicing Knife Mechanism Trigger -->
+        <div class="flex flex-col items-center gap-4 z-30">
+            <p id="cake-status-text" class="text-slate-300 font-bold font-cairo text-lg text-center bg-slate-900/60 px-6 py-2 rounded-full border border-slate-800">الشموع المتبقية للاشتعال: 5 شموع 🕯️</p>
+            
+            <!-- Glow Golden laser knife trigger button -->
+            <button id="laser-knife-btn" onclick="sliceTheCake()" class="hidden px-8 py-4 bg-gradient-to-r from-amber-500 via-rose-500 to-teal-500 text-white font-black rounded-2xl glowing-knife transition duration-300 shadow-2xl font-tajawal text-xl transform hover:scale-105">
+                <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> اقطعي الكعكة بسكين الليزر السحري! 🔪✨
+            </button>
+
+            <!-- Enter App Button (Fades after slice) -->
+            <button id="enter-main-app-btn" onclick="transitionToMainApp()" class="hidden px-10 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black rounded-2xl transition duration-300 shadow-2xl font-tajawal text-xl transform hover:scale-105 animate-pulse">
+                ادخلي الكرنفال الطبي لمشاهدة الهدايا والدفاتر 🔓🎉
+            </button>
+        </div>
+
+        <!-- Tomas Gamal signature on cinematic screen -->
+        <div class="mt-8 text-center opacity-60">
+            <span class="text-xs text-slate-500">مفهوم وهندسة الكعكة التفاعلية بواسطة:</span>
+            <p class="text-sm font-black text-amber-400 uppercase tracking-widest font-tajawal mt-1">TOMAS GAMAL</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="main-app" class="hidden relative z-10 max-w-6xl mx-auto px-4 py-8 md:py-16">
+        
+        <!-- Header Section with Celebration and Banner -->
+        <header class="text-center mb-16 relative animate-fade-in">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-30 pointer-events-none">
+                <i class="fa-solid fa-birthday-cake text-9xl text-pink-500 animate-pulse"></i>
+            </div>
+            <span class="px-5 py-2 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 font-black text-xs tracking-widest uppercase mb-4 inline-block">
+                <i class="fa-solid fa-cake-candles mr-1 animate-bounce"></i> احتفال رسمي مرخص طبياً بتاريخ اليوم: 2-7-2026
+            </span>
+            <h1 class="text-4xl md:text-7xl font-black mt-2 mb-4 tracking-tight leading-tight">
+                كل سنة وأنتي طيبة يا أحلى دكتورة <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-400 to-amber-300 neon-text-rose font-tajawal font-extrabold">Mirna</span>! 🎉💖
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-200 max-w-3xl mx-auto font-light leading-relaxed">
+                اليوم نحتفل بميلاد الدكتورة الأكثر لطافةً وأناقةً وذكاءً على الإطلاق! أختي الغالية وسندي، لقد صممت لكِ هذا الكرنفال التفاعلي خصيصاً للتعبير عن فخري وحبي اللانهائي لكِ.
+            </p>
+
+            <!-- Tomas Gamal Luxury Seal -->
+            <div class="mt-6 flex items-center justify-center gap-2">
+                <div class="h-px w-12 bg-gradient-to-r from-transparent to-amber-500/50"></div>
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-widest"><i class="fa-solid fa-palette mr-1"></i> بلمسات المصمم الإبداعي: توماس جمال</span>
+                <div class="h-px w-12 bg-gradient-to-l from-transparent to-amber-500/50"></div>
+            </div>
+        </header>
+
+        <!-- THE 5 MAGICAL SURPRISE GIFTBOXES -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <span class="text-medicalTeal font-bold tracking-widest text-sm uppercase">صناديق المفاجآت الخمس</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white mt-1">هدايا عيد الميلاد السحرية للدكتورة Mirna 🎁🩺</h2>
+                <p class="text-slate-300 mt-2 max-w-xl mx-auto">كل صندوق مغلف بمحبة خالصة ويحتوي على ذكرى مميزة جداً وصورة من أرشيفكِ الجميل.</p>
+            </div>
+
+            <!-- Custom Giftboxes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Gift Box 1 -->
+                <div onclick="openGiftBox(1)" class="group cursor-pointer glass-card hover:bg-slate-900/90 p-6 rounded-3xl border border-pink-500/30 hover:border-pink-500/80 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-pink-500/10 rounded-full blur-xl"></div>
+                    <div class="w-18 h-18 rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white text-3xl p-4 mb-4 group-hover:scale-110 transition duration-300 shadow-lg shadow-pink-500/30">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <span class="text-pink-400 text-xs font-bold uppercase mb-1">الهدية الأولى</span>
+                    <h4 class="text-lg font-black text-white mb-2 font-tajawal">شغف وجمال البدايات</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">جرعة طاقة ونشاط طبي مفعمة بالأمل والتطلع.</p>
+                    <div class="mt-4 px-4 py-1.5 bg-pink-500/20 rounded-full text-pink-300 text-xs font-bold">افتحي المفاجأة 🎁</div>
+                </div>
+
+                <!-- Gift Box 2 -->
+                <div onclick="openGiftBox(2)" class="group cursor-pointer glass-card hover:bg-slate-900/90 p-6 rounded-3xl border border-teal-500/30 hover:border-teal-500/80 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-teal-500/10 rounded-full blur-xl"></div>
+                    <div class="w-18 h-18 rounded-full bg-gradient-to-tr from-teal-500 to-emerald-600 flex items-center justify-center text-white text-3xl p-4 mb-4 group-hover:scale-110 transition duration-300 shadow-lg shadow-teal-500/30">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <span class="text-teal-400 text-xs font-bold uppercase mb-1">الهدية الثانية</span>
+                    <h4 class="text-lg font-black text-white mb-2 font-tajawal">محلول التميز الأكاديمي</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">سائل الذكاء والرقي الممزوج بأناقة الدكتورة Mirna.</p>
+                    <div class="mt-4 px-4 py-1.5 bg-teal-500/20 rounded-full text-teal-300 text-xs font-bold">افتحي المفاجأة 🎁</div>
+                </div>
+
+                <!-- Gift Box 3 -->
+                <div onclick="openGiftBox(3)" class="group cursor-pointer glass-card hover:bg-slate-900/90 p-6 rounded-3xl border border-amber-500/30 hover:border-amber-500/80 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-amber-500/10 rounded-full blur-xl"></div>
+                    <div class="w-18 h-18 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-white text-3xl p-4 mb-4 group-hover:scale-110 transition duration-300 shadow-lg shadow-amber-500/30">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <span class="text-amber-400 text-xs font-bold uppercase mb-1">الهدية الثالثة</span>
+                    <h4 class="text-lg font-black text-white mb-2 font-tajawal">بلسم الضحك الصافي</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">فيتامينات البهجة النقية التي تضيء حياة من حولكِ.</p>
+                    <div class="mt-4 px-4 py-1.5 bg-amber-500/20 rounded-full text-amber-300 text-xs font-bold">افتحي المفاجأة 🎁</div>
+                </div>
+
+                <!-- Gift Box 4 -->
+                <div onclick="openGiftBox(4)" class="group cursor-pointer glass-card hover:bg-slate-900/90 p-6 rounded-3xl border border-purple-500/30 hover:border-purple-500/80 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-purple-500/10 rounded-full blur-xl"></div>
+                    <div class="w-18 h-18 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center text-white text-3xl p-4 mb-4 group-hover:scale-110 transition duration-300 shadow-lg shadow-purple-500/30">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <span class="text-purple-400 text-xs font-bold uppercase mb-1">الهدية الرابعة</span>
+                    <h4 class="text-lg font-black text-white mb-2 font-tajawal">هيبة وحضور الملكة</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">سحر حضور Mirna الهادئ الذي يلفت الأنظار دائماً.</p>
+                    <div class="mt-4 px-4 py-1.5 bg-purple-500/20 rounded-full text-purple-300 text-xs font-bold">افتحي المفاجأة 🎁</div>
+                </div>
+
+                <!-- Gift Box 5 -->
+                <div onclick="openGiftBox(5)" class="group cursor-pointer glass-card hover:bg-slate-900/90 p-6 rounded-3xl border border-rose-500/30 hover:border-rose-500/80 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-rose-500/10 rounded-full blur-xl"></div>
+                    <div class="w-18 h-18 rounded-full bg-gradient-to-tr from-rose-500 to-red-600 flex items-center justify-center text-white text-3xl p-4 mb-4 group-hover:scale-110 transition duration-300 shadow-lg shadow-rose-500/30">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="text-rose-400 text-xs font-bold uppercase mb-1">الهدية الخامسة</span>
+                    <h4 class="text-lg font-black text-white mb-2 font-tajawal">أختي الغالية وسندي</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">بلسم الفخر والاعتزاز الموثق بحب عائلي أبدي.</p>
+                    <div class="mt-4 px-4 py-1.5 bg-rose-500/20 rounded-full text-rose-300 text-xs font-bold">افتحي المفاجأة 🎁</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FULL SCREEN IMMERSIVE GIFT BOX MODAL -->
+        <div id="capsule-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+            <div class="glass-card rounded-3xl border border-slate-700/60 max-w-2xl w-full overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300" id="modal-content">
+                <!-- Close Button -->
+                <button onclick="closeCapsule()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-rose-600 hover:scale-110 transition duration-300">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+
+                <!-- Modal Image Container -->
+                <div class="relative h-64 sm:h-96 w-full bg-slate-950 overflow-hidden flex items-center justify-center">
+                    <img id="modal-image" src="" alt="صورة ميرنا" onerror="handleImageError(this)" class="w-full h-full object-contain z-10">
+                    <!-- Backup visual for image loading fallback -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-slate-900 via-cosmicDark to-black p-6 text-center text-slate-400" id="fallback-visual">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 flex items-center justify-center mb-4 shadow-lg text-white">
+                            <i class="fa-solid fa-heart-pulse text-4xl animate-pulse"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 font-tajawal">صورة الدكتورة Mirna الرائعة</h4>
+                        <p class="text-sm text-slate-400 mt-2 max-w-sm">
+                            [تظهر هنا صورتك الغالية: <span class="text-rose-400 font-mono text-xs" id="image-filename-display"></span>]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Diagnosis/Prescription Info under image -->
+                <div class="p-6 md:p-8 bg-slate-900/95 relative border-t border-slate-800">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold">الجرعة الموصوفة</span>
+                        <h3 id="modal-title" class="text-xl md:text-2xl font-black text-white font-tajawal">عنوان الجرعة</h3>
+                    </div>
+                    
+                    <div class="bg-black/40 p-4 rounded-xl border border-slate-800/80 mb-6">
+                        <h4 class="text-sm font-bold text-teal-400 mb-1"><i class="fa-solid fa-microscope mr-1"></i> التقرير العائلي لمكانتكِ بقلوبنا:</h4>
+                        <p id="modal-description" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-slate-400 border-t border-slate-800 pt-4">
+                        <span>الوصفة صالحة للأبد لـ: د. Mirna</span>
+                        <span>مختومة بختم فخور من أخيكِ 💖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOMAS GAMAL PRIDE GREETING MESSAGE -->
+        <section class="mb-16">
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-amber-500/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl"></div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 flex items-center justify-center text-white text-5xl shadow-xl flex-shrink-0 animate-pulse">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-black text-amber-400 mb-4 font-tajawal">رسالة فخر وتقدير في عيد ميلادكِ السعيد 📜</h3>
+                        <p class="text-slate-200 text-base md:text-lg leading-relaxed font-light">
+                            "يا سيادة الدكتورة Mirna، لا توجد كلمات تصف مدى فخري واعتزازي بكِ وبطموحكِ ودراستكِ. أنتِ لستِ مجرد أخت، بل شريكة الروح وسند البيت، واليوم نضيء شمعة سنة جديدة ننتظر فيها نجاحكِ الباهر وتفوقكِ الدائم لتكوني أعظم دكتورة يفتخر بها الجميع. كل عام وأنتِ بمليون خير وسعادة وصحة، دمتِ لي فخراً وسنداً دائماً يا دكتورتنا الجميلة."
+                        </p>
+                        <p class="text-xs text-slate-400 mt-4 italic">
+                            موقعة بأصدق مشاعر المحبة والأخوة الخالصة والأبدية 💖
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE RX PRESCRIPTION BUILDER WITH REFERENCE STAMP -->
+        <section class="mb-16">
+            <div class="glass-card rounded-3xl p-6 md:p-10 border border-purple-500/20 relative shadow-2xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    
+                    <!-- Prescription Creator Form -->
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider">الروشتة الأبدية لعيد الميلاد</span>
+                        <h3 class="text-3xl font-black text-white mt-2 mb-4 font-tajawal">صممي روشتة عمرك الطبي الجديد 🩺</h3>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                            يا سيادة الدكتورة Mirna، في يديكِ الآن كتابة وصفة طبية أبدية لكِ ولأيامكِ القادمة. اختاري الجرعات الطبية العاطفية التي تتمنينها وسيقوم النظام بتسجيلها وتوليد شهادة طبية كرتونية فورية لكِ!
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">اسم المريض:</label>
+                                <input type="text" value="الدكتورة Mirna الغالية" disabled class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold focus:outline-none cursor-not-allowed">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">جرعة السعادة المطلوبة يومياً للعام الجديد:</label>
+                                <select id="rx-dosage" onchange="updatePrescriptionPreview()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 focus:outline-none focus:border-amber-400">
+                                    <option value="حب لا نهائي وضحكة من القلب مع كوب قهوة دافئ وكتاب دراسة ممتع">حب لا نهائي وضحكة من القلب مع كوب قهوة دافئ وكتاب دراسة ممتع ☕</option>
+                                    <option value="تذكرة سفر إلى بلاد بعيدة مع نجاح علمي باهر وتفوق طبي كاسح">تذكرة سفر إلى بلاد بعيدة مع نجاح علمي باهر وتفوق طبي كاسح ✈️</option>
+                                    <option value="تقدير واحتفال مستمر من كل من حولكِ كأجمل دكتورة في الكون">تقدير واحتفال مستمر من كل من حولكِ كأجمل دكتورة في الكون 🌟</option>
+                                    <option value="مزيج متكامل من راحة البال، الصحة الحديدية، والضحكات العالية لـ 100 عام">مزيج متكامل من راحة البال، الصحة الحديدية، والضحكات العالية لـ 100 عام 🎉</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-2">أمنية الطبيبة الخاصة (سجليها لتبقى كعهد للأبد):</label>
+                                <input type="text" id="rx-custom-note" oninput="updatePrescriptionPreview()" placeholder="مثال: تحقيق كل طموحاتي في الطب والعيادة والتفوق دائماً..." 
+                                       class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                            </div>
+
+                            <button onclick="triggerConfettiExplosion()" class="w-full py-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 rounded-xl font-bold text-lg transition duration-300 transform hover:scale-[1.02] shadow-xl shadow-amber-500/10">
+                                <i class="fa-solid fa-stamp mr-1"></i> اعتماد وختم الروشتة السحرية للعام الجديد 📜
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive Prescription Card graphic -->
+                    <div class="bg-white text-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl relative border-4 border-amber-300 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="absolute -top-3 -left-3 bg-red-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black shadow-lg">
+                            Rx
+                        </div>
+
+                        <!-- Prescription Header -->
+                        <div class="border-b-2 border-slate-300 pb-4 mb-4 text-center">
+                            <!-- Verification badge using reference image_896abd.png -->
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <img src="image_896abd.png" alt="شعارات الجودة" class="h-10 object-contain" onerror="this.src='https://placehold.co/120x40/0d9488/ffffff?text=Approved+Stamp'">
+                                <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-shield-halved"></i> معتمد رسمياً
+                                </span>
+                            </div>
+                            <h4 class="text-xl font-black tracking-wide text-teal-700 font-tajawal">مجمع عيادات سعادة د. Mirna 🩺</h4>
+                            <p class="text-xs text-slate-500 font-cairo">ترخيص جودة السعادة برعاية صورة الفخر المعتمدة</p>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="space-y-3 mb-6 text-sm">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">اسم المريضة المتميزة:</span>
+                                <span class="font-extrabold text-slate-800">الدكتورة Mirna</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">تاريخ الوصفة:</span>
+                                <span class="font-extrabold text-slate-800">2 يوليو 2026 (اليوم السعيد)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">التشخيص العام:</span>
+                                <span class="font-black text-rose-600">أكثر إنسانة طيبة تستحق دلالاً ونجاحاً أبدياً</span>
+                            </div>
+                        </div>
+
+                        <!-- The Recipe Body -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-dashed border-slate-300 min-h-[140px] flex flex-col justify-between">
+                            <div>
+                                <h5 class="text-xs font-bold text-amber-600 mb-2 uppercase tracking-widest"><i class="fa-solid fa-capsules"></i> العلاج الموصوف بالتفصيل:</h5>
+                                <p id="preview-dose" class="text-sm font-bold text-slate-800 leading-relaxed">
+                                    حب لا نهائي وضحكة من القلب مع كوب قهوة دافئ وكتاب دراسة ممتع ☕
+                                </p>
+                            </div>
+                            <div class="mt-4 border-t border-slate-200 pt-2">
+                                <h5 class="text-xs font-bold text-purple-600 mb-1">توصيات إضافية:</h5>
+                                <p id="preview-note" class="text-xs text-slate-600 italic">
+                                    تمنياتنا لكِ بأروع سنة تليق بجمالكِ ونجاحكِ كأجمل دكتورة.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Stamp/Signature -->
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-center">
+                                <p class="text-xs text-slate-400">توقيع الأخ المحب</p>
+                                <div class="w-24 h-8 bg-slate-100 rounded border border-slate-200 mt-1 flex items-center justify-center text-xs text-slate-500 italic">
+                                    موقّع ومختوم 💖
+                                </div>
+                            </div>
+                            <div class="w-16 h-16 rounded-full border-4 border-double border-red-500/60 flex items-center justify-center text-red-500/70 text-center font-bold text-[10px] transform rotate-12 select-none pointer-events-none">
+                                معتمد من عيادة السعادة
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGNATURE FOOTER -->
+        <footer class="text-center py-12 border-t border-slate-800/80 text-slate-400 text-sm bg-slate-950/40 rounded-t-3xl">
+            <p class="mb-2 font-bold text-slate-300">صُنع هذا المهرجان الفاخر للاحتفال بميلاد الطبيبة الغالية الدكتورة Mirna 🩺✨</p>
+            <p class="text-xs text-slate-500 mb-4">بواسطة المبدع والمصمم: <span class="text-amber-400 font-extrabold tracking-widest">تـومـاس جـمـال - TOMAS GAMAL</span></p>
+            <div class="flex justify-center gap-4 text-xs text-slate-600">
+                <span>ترخيص جودة المشاعر 2026 ©</span>
+                <span>•</span>
+                <span>الحب والاعتزاز العائلي لا ينتهي</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Alert toast notification popup -->
+    <div id="celebration-alert" class="fixed bottom-6 left-6 z-50 bg-slate-900/95 border border-luxuryRose text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 transition-transform duration-500 translate-y-32">
+        <div class="w-10 h-10 rounded-full bg-pink-500/20 text-pink-500 flex items-center justify-center text-lg animate-ping">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+        <div>
+            <h5 class="font-black text-sm text-white font-tajawal">مستشفى البهجة 🚨</h5>
+            <p class="text-xs text-slate-300" id="celebration-alert-text">كل عام وأنتِ بمليار خير يا دكتورة Mirna.</p>
+        </div>
+    </div>
+
+    <!-- JS SCRIPTS -->
+    <script>
+        // Custom WhatsApp Images Array Mapping to Gifts/Capsules
+        const myrnaImages = [
+            "WhatsApp Image 2026-07-02 at 7.05.29 PM.jpeg",
+            "WhatsApp Image 2026-07-02 at 7.05.28 PM (3).jpeg",
+            "WhatsApp Image 2026-07-02 at 7.05.28 PM (2).jpeg",
+            "WhatsApp Image 2026-07-02 at 7.05.28 PM (1).jpeg",
+            "WhatsApp Image 2026-07-02 at 7.05.28 PM.jpeg"
+        ];
+
+        // Capsules details mapped dynamically
+        const giftDetails = {
+            1: {
+                title: "شغف البدايات والأحلام الطبية الكبرى",
+                badge: "جرعة نشاط وطموح",
+                badgeClass: "bg-pink-500/20 text-pink-400 border border-pink-500/40",
+                desc: "هذه الصورة تعبر عن الانطلاقة والروح المشرقة التي تمتلكينها يا ميرنا. تحتوي على نسبة عالية من العزيمة والإرادة الطبية الكفيلة بتحقيق كل طموح عظيم.",
+                filename: myrnaImages[0]
+            },
+            2: {
+                title: "محلول النجاح والتميز والذكاء اللامحدود",
+                badge: "جرعة ثقة مطلقة",
+                badgeClass: "bg-teal-500/20 text-teal-400 border border-teal-500/40",
+                desc: "الأناقة مدموجة بالعلم والذكاء! هذه الكبسولة تؤكد أنكِ لستِ مجرد دكتورة عادية، بل مبدعة تتميز بالدقة والرقي في كل خطوة تخطوها.",
+                filename: myrnaImages[1]
+            },
+            3: {
+                title: "بلسم الضحك والشفاء الحقيقي لكل القلوب",
+                badge: "فيتامين بهجة نقي",
+                badgeClass: "bg-amber-500/20 text-amber-400 border border-amber-500/40",
+                desc: "ابتسامتكِ هي أسهل وصفة علاجية لكل من حولكِ. في هذه الصورة تبرز نقاء روحكِ وحنان قلبكِ الذي يضفي الدفء والسلام على من يعرفكِ.",
+                filename: myrnaImages[2]
+            },
+            4: {
+                title: "هرمون الكاريزما والرقي الطبيعي الهادئ",
+                badge: "أناقة ملكية مركزة",
+                badgeClass: "bg-purple-500/20 text-purple-400 border border-purple-500/40",
+                desc: "تفاصيل الرقي والهيبة التي تنفردين بها. الدكتورة ميرنا تمتلك حضوراً يخطف الأنظار ويبعث على الاطمئنان والفخر لعائلتها دوماً.",
+                filename: myrnaImages[3]
+            },
+            5: {
+                title: "مستخلص الفخر والاعتزاز العائلي الأبدية",
+                badge: "حب ومودة لا نهائية",
+                badgeClass: "bg-rose-500/20 text-rose-400 border border-rose-500/40",
+                desc: "الجرعة الأخيرة والأثمن! نغرس فيها كل مشاعر الأخوة والاعتزاز بكِ وبخطواتكِ المقبلة. دمتِ لنا الفخر والبهجة، وكل عام وأنتِ دكتورتنا وأختنا وسندنا الغالي.",
+                filename: myrnaImages[4]
+            }
+        };
+
+        // Create Ambient Background Balloons & Birthday Lights
+        function createAmbientBalloons() {
+            const container = document.getElementById('ambient-birthday-container');
+            const colors = ['#db2777', '#0d9488', '#f59e0b', '#8b5cf6', '#ef4444'];
+            for (let i = 0; i < 20; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                const size = Math.random() * 80 + 40;
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size * 1.25}px`;
+                balloon.style.left = `${Math.random() * 100}vw`;
+                balloon.style.animationDelay = `${Math.random() * 10}s`;
+                balloon.style.animationDuration = `${Math.random() * 12 + 8}s`;
+                const randColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.color = randColor;
+                balloon.style.backgroundColor = randColor;
+                container.appendChild(balloon);
+            }
+        }
+
+        // Entrance Gate Verification
+        function checkBirthdayAccess() {
+            const nameInput = document.getElementById('doctor-name-input').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+
+            if (nameInput === "" || (nameInput.toLowerCase() !== "mirna" && !nameInput.includes("ميرنا"))) {
+                errorMsg.classList.remove('hidden');
+                errorMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> يرجى إدخال اسم الدكتورة Mirna حصرياً بالإنجليزية للدخول والمشاركة في الاحتفال!';
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+
+            // Initial confetti blast!
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            // Transition entrance screen to cinematic screen
+            const entrance = document.getElementById('entrance-screen');
+            entrance.style.opacity = '0';
+            setTimeout(() => {
+                entrance.classList.add('hidden');
+                
+                // Show Birthday Cinematic Stage (HAPPY BIRTHDAY word, cake, and slicing)
+                const cinematicStage = document.getElementById('birthday-cinematic-stage');
+                cinematicStage.classList.remove('hidden');
+                createAmbientBalloons();
+                showCustomAlert("تم تأكيد الهوية الطبية! مرحباً بكِ يا دكتورة Mirna 🎉🎂");
+            }, 1000);
+        }
+
+        // Custom notification toast
+        function showCustomAlert(text) {
+            const alertBox = document.getElementById('celebration-alert');
+            const alertText = document.getElementById('celebration-alert-text');
+            alertText.textContent = text;
+            
+            alertBox.style.transform = "translateY(0)";
+            setTimeout(() => {
+                alertBox.style.transform = "translateY(150px)";
+            }, 5000);
+        }
+
+        // Interactive Synthesizer using Web Audio API to play "Happy Birthday" melody (Rich Harmony version)
+        let audioCtx = null;
+        function playBirthdaySongSynth() {
+            if (audioCtx && audioCtx.state === 'running') return;
+            
+            // Initialize audio context safely
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Notes mapping to frequencies in Hz
+            const notes = {
+                'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23,
+                'G4': 392.00, 'A4': 440.00, 'Bb4': 466.16, 'C5': 523.25,
+                'F3': 174.61, 'C3': 130.81, 'G3': 196.00, 'Bb3': 233.08
+            };
+
+            // Melody and harmony structures: [melodyNote, harmonyNote, durationInMs]
+            const songData = [
+                ['C4', 'F3', 250], ['C4', 'F3', 250], ['D4', 'F3', 500], ['C4', 'F3', 500], ['F4', 'C3', 500], ['E4', 'C3', 1000],
+                ['C4', 'G3', 250], ['C4', 'G3', 250], ['D4', 'G3', 500], ['C4', 'G3', 500], ['G4', 'C3', 500], ['F4', 'F3', 1000],
+                ['C4', 'F3', 250], ['C4', 'F3', 250], ['C5', 'F3', 500], ['A4', 'F3', 500], ['F4', 'Bb3', 500], ['E4', 'Bb3', 500], ['D4', 'G3', 1000],
+                ['Bb4', 'C3', 250], ['Bb4', 'C3', 250], ['A4', 'C3', 500], ['F4', 'F3', 500], ['G4', 'C3', 500], ['F4', 'F3', 1000]
+            ];
+
+            let time = audioCtx.currentTime + 0.1;
+
+            songData.forEach(([melodyNote, harmonyNote, duration]) => {
+                // Main melody synth oscillator
+                const oscMelody = audioCtx.createOscillator();
+                const gainMelody = audioCtx.createGain();
+                
+                oscMelody.type = 'triangle'; // Soft and warm chime sound
+                oscMelody.frequency.setValueAtTime(notes[melodyNote], time);
+                gainMelody.gain.setValueAtTime(0.2, time);
+                gainMelody.gain.exponentialRampToValueAtTime(0.01, time + (duration / 1000) - 0.02);
+                
+                oscMelody.connect(gainMelody);
+                gainMelody.connect(audioCtx.destination);
+                oscMelody.start(time);
+                oscMelody.stop(time + (duration / 1000));
+
+                // Harmony baseline oscillator for richer musical feel
+                const oscHarmony = audioCtx.createOscillator();
+                const gainHarmony = audioCtx.createGain();
+
+                oscHarmony.type = 'sine';
+                oscHarmony.frequency.setValueAtTime(notes[harmonyNote], time);
+                gainHarmony.gain.setValueAtTime(0.12, time);
+                gainHarmony.gain.exponentialRampToValueAtTime(0.01, time + (duration / 1000) - 0.02);
+
+                oscHarmony.connect(gainHarmony);
+                gainHarmony.connect(audioCtx.destination);
+                oscHarmony.start(time);
+                oscHarmony.stop(time + (duration / 1000));
+                
+                time += (duration / 1000) + 0.05; // Gap duration between beats
+            });
+
+            showCustomAlert("المعزوفة الملكية السحرية تعزف الآن! 🎶🎈");
+        }
+
+        // Candle extinguishment logic
+        let extinguishedCount = 0;
+        function extinguishCandle(num) {
+            const flame = document.getElementById(`flame-${num}`);
+            if (flame.style.display === 'none') return; // already extinguished
+            
+            flame.style.display = 'none';
+            extinguishedCount++;
+            
+            // Play a cute soft sound effect for blowing out
+            playBlowSound();
+
+            // Fire micro confetti explosion on candle blow-out
+            confetti({
+                particleCount: 20,
+                spread: 30,
+                origin: { y: 0.7 }
+            });
+
+            document.getElementById('cake-status-text').innerHTML = `أمنية ممتازة تم تسجيلها! الشموع المتبقية للاشتعال: ${5 - extinguishedCount} 🕯️`;
+
+            if (extinguishedCount === 5) {
+                document.getElementById('cake-status-text').innerHTML = "كل الشموع انطفأت بنجاح! الآن.. استعدي لتقطيع الكعكة السحرية! ✨🔪";
+                
+                // Show Laser Knife Tool
+                document.getElementById('laser-knife-btn').classList.remove('hidden');
+                
+                // Hide Candles from layout smoothly
+                document.getElementById('candles-container').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('candles-container').classList.add('hidden');
+                }, 500);
+            }
+        }
+
+        function playBlowSound() {
+            try {
+                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, actx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(10, actx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.15, actx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, actx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(actx.destination);
+                osc.start();
+                osc.stop(actx.currentTime + 0.15);
+            } catch (e) {
+                // Audio context not allowed or not supported, ignore
+            }
+        }
+
+        // Slicing cake interaction execution
+        let cakeIsSliced = false;
+        function sliceTheCake() {
+            if (cakeIsSliced) return;
+            cakeIsSliced = true;
+
+            // Play procedural squish/slice audio frequency sweep
+            playSlicingAudio();
+
+            // Slicing visually by splitting the clip-path coordinates apart
+            document.getElementById('cake-half-left').classList.add('sliced-left');
+            document.getElementById('cake-half-right').classList.add('sliced-right');
+
+            // Emergence of Core Love heart from inside the split cake
+            const surprise = document.getElementById('surprise-core');
+            surprise.classList.remove('opacity-0', 'scale-50');
+            surprise.classList.add('opacity-100', 'scale-100', 'z-30');
+
+            // Set final labels
+            document.getElementById('cake-status-text').innerHTML = "تم تقطيع الكعكة بنجاح وتوزيع السعادة الكونية! 🍰💖🎉";
+            document.getElementById('laser-knife-btn').classList.add('hidden');
+            document.getElementById('enter-main-app-btn').classList.remove('hidden');
+
+            // Play the Synthesizer automatically!
+            playBirthdaySongSynth();
+
+            // Big Confetti Blast!
+            triggerInfiniteConfetti();
+        }
+
+        function playSlicingAudio() {
+            try {
+                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+                
+                osc.type = 'sine';
+                // Fast slide from high to low frequency (whoosh / slice sound)
+                osc.frequency.setValueAtTime(800, actx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, actx.currentTime + 0.6);
+                
+                gain.gain.setValueAtTime(0.25, actx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, actx.currentTime + 0.6);
+                
+                osc.connect(gain);
+                gain.connect(actx.destination);
+                osc.start();
+                osc.stop(actx.currentTime + 0.6);
+            } catch (e) {
+                // Ignore audio failure
+            }
+        }
+
+        function triggerInfiniteConfetti() {
+            var duration = 6 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Fade out cinematic stage and transition directly to the main beautiful dashboard
+        function transitionToMainApp() {
+            const cinematicStage = document.getElementById('birthday-cinematic-stage');
+            cinematicStage.style.opacity = '0';
+            setTimeout(() => {
+                cinematicStage.classList.add('hidden');
+                
+                // Show Main Application layout
+                const mainApp = document.getElementById('main-app');
+                mainApp.classList.remove('hidden');
+                mainApp.classList.add('animate-fade-in');
+                
+                showCustomAlert("أهلاً بكِ في مجمع مفاجآت Mirna المعتمد! تصفحي الهدايا والروشتة 🎁🔬");
+            }, 1000);
+        }
+
+        // Giftbox Modal Controllers
+        function openGiftBox(num) {
+            const modal = document.getElementById('capsule-modal');
+            const content = document.getElementById('modal-content');
+            const data = giftDetails[num];
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-badge').className = `px-3 py-1 rounded-full text-xs font-bold ${data.badgeClass}`;
+            document.getElementById('modal-description').textContent = data.desc;
+            document.getElementById('image-filename-display').textContent = data.filename;
+
+            // Load Image
+            const img = document.getElementById('modal-image');
+            img.src = data.filename;
+            
+            img.classList.remove('hidden');
+            document.getElementById('fallback-visual').classList.add('hidden');
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 50);
+
+            // Confetti blast on opening giftbox
+            confetti({
+                particleCount: 40,
+                spread: 60,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function handleImageError(imageElement) {
+            // Gracefully fallback to elegant mockup placeholder when locally hosted images are inaccessible
+            imageElement.classList.add('hidden');
+            document.getElementById('fallback-visual').classList.remove('hidden');
+        }
+
+        function closeCapsule() {
+            const modal = document.getElementById('capsule-modal');
+            const content = document.getElementById('modal-content');
+            
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Prescription builder live updater
+        function updatePrescriptionPreview() {
+            const dosage = document.getElementById('rx-dosage').value;
+            const customNote = document.getElementById('rx-custom-note').value;
+            
+            document.getElementById('preview-dose').textContent = dosage;
+            
+            if (customNote.trim() !== "") {
+                document.getElementById('preview-note').textContent = customNote;
+            } else {
+                document.getElementById('preview-note').textContent = "تمنياتنا لكِ بأروع سنة تليق بجمالكِ ونجاحكِ كأجمل دكتورة.";
+            }
+        }
+
+        function triggerConfettiExplosion() {
+            confetti({
+                particleCount: 100,
+                spread: 80,
+                colors: ['#db2777', '#0d9488', '#f59e0b']
+            });
+            showCustomAlert("تم اعتماد وختم الروشتة السحرية لعامكِ الجديد بنجاح! 📜🩺💖");
+        }
+    </script>
+</body>
+</html>
